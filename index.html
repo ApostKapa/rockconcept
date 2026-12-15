@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090909">
   <meta name="description" content="Rock Concept — Independent rock radio. Turn it up.">
-  <title>Rock Concept | Beta Streaming</title>
+  <title>Rock Concept</title>
 
   <style>
     :root {
@@ -77,28 +77,6 @@
     }
 
     .nav-links a:hover { color: var(--orange); }
-
-    .countdown {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 18px 15px 24px;
-      margin: 0 auto 0;
-      width: min(1200px, 92%);
-    }
-
-    .countdown-label {
-      font-size: 10px;
-      letter-spacing: 4px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    #timer {
-      font-size: clamp(16px, 3vw, 22px);
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
 
     main {
       position: relative;
@@ -368,7 +346,6 @@
       .hero-copy { text-align: center; padding: 8px 0 20px; transform: none; }
       .eyebrow { margin-bottom: 12px; }
       .hero-slogan { margin-top: 18px; flex-wrap: wrap; justify-content: center; white-space: normal; }
-      .countdown { padding-top: 20px; }
     }
     @media (max-width: 520px) {
       .navbar {
@@ -819,11 +796,6 @@
     </section>
   </main>
 
-  <section class="countdown" aria-label="Launch countdown">
-    <div class="countdown-label">COUNTDOWN TO LAUNCH</div>
-    <div id="timer">Loading...</div>
-  </section>
-
   <footer>
     © <span id="year"></span> ROCK CONCEPT · BUILT FOR ROCKERS
   </footer>
@@ -1152,32 +1124,6 @@
   updateNowPlaying();
   setInterval(updateNowPlaying, 15000);
 
-  const targetDate =
-    new Date("2026-12-14T13:20:00+02:00").getTime();
-
-  function updateCountdown() {
-    const timer = document.getElementById("timer");
-    const distance = targetDate - Date.now();
-
-    if (distance <= 0) {
-      timer.textContent = "WE ARE LIVE";
-      return;
-    }
-
-    const days = Math.floor(distance / 86400000);
-    const hours = Math.floor((distance % 86400000) / 3600000);
-    const minutes = Math.floor((distance % 3600000) / 60000);
-    const seconds = Math.floor((distance % 60000) / 1000);
-
-    timer.textContent =
-      String(days).padStart(2, "0") + "d " +
-      String(hours).padStart(2, "0") + "h " +
-      String(minutes).padStart(2, "0") + "m " +
-      String(seconds).padStart(2, "0") + "s";
-  }
-
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
 </script>
 
 
